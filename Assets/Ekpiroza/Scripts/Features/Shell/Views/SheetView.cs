@@ -47,11 +47,6 @@ public sealed class SheetView : VisualElement
     /// </summary>
     float _textScale = 1f;
 
-    /// <summary>
-    /// Ролик уже подложен под лист
-    /// </summary>
-    bool _backdropReady;
-
     #endregion Fields
 
     #region Constructors
@@ -248,15 +243,14 @@ public sealed class SheetView : VisualElement
     /// </summary>
     void PullBackdrop()
     {
-        if (MenuBackdrop.Instance != null && MenuBackdrop.Instance.IsPlaying && MenuBackdrop.Texture != null)
+        if (MenuBackdrop.Instance != null && MenuBackdrop.Texture != null && BackdropFrames.ShowVideo(MenuBackdrop.Instance.IsPlaying, MenuBackdrop.Instance.Frame))
         {
             _backdrop.style.backgroundImage = Background.FromRenderTexture(MenuBackdrop.Texture);
             _backdrop.style.unityBackgroundScaleMode = ScaleMode.ScaleAndCrop;
-            _backdropReady = true;
             return;
         }
 
-        if (!_backdropReady && MenuBackdrop.Still != null)
+        if (MenuBackdrop.Still != null)
         {
             _backdrop.style.backgroundImage = Background.FromTexture2D(MenuBackdrop.Still);
             _backdrop.style.unityBackgroundScaleMode = ScaleMode.ScaleAndCrop;
