@@ -177,6 +177,19 @@ public sealed class MenuBackdrop : MonoBehaviour
             _player.url = new System.Uri(path).AbsoluteUri;
         }
 
+        _player.isLooping = true;
+        _player.Prepare();
+    }
+
+    /// <summary>
+    /// Снова включает ролик, если проигрыватель остановился
+    /// </summary>
+    void Update()
+    {
+        if (_player == null || !_player.isPrepared || _player.isPlaying)
+            return;
+
+        _player.isLooping = true;
         _player.Play();
     }
 
@@ -193,6 +206,7 @@ public sealed class MenuBackdrop : MonoBehaviour
             player.SetTargetAudioSource(0, _music);
         }
 
+        player.isLooping = true;
         player.Play();
     }
 
