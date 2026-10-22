@@ -38,6 +38,7 @@
     padding-left: 56px;
     padding-right: 56px;
     overflow: hidden;
+    transition-duration: 180ms;
 }
 
 .ekpiroza-title {
@@ -135,6 +136,7 @@
     font-size: 18px;
     color: rgb(196, 176, 146);
     margin-top: 18px;
+    transition-duration: 180ms;
 }
 
 .ekpiroza-actions {

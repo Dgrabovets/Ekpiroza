@@ -294,8 +294,28 @@ public sealed class SheetView : VisualElement
         if (_notes.Length < 2)
             return;
 
-        _noteIndex = (_noteIndex + 1) % _notes.Length;
+        _noteIndex = NoteReel.Next(_noteIndex, _notes.Length);
         _note.text = _notes[_noteIndex];
+        _note.style.opacity = 0f;
+        schedule.Execute(FadeNote).Every(16).Until(NoteFadedIn);
+    }
+
+    /// <summary>
+    /// Проявляет сноску
+    /// </summary>
+    void FadeNote()
+    {
+        var next = Mathf.MoveTowards(_note.resolvedStyle.opacity, 1f, Time.unscaledDeltaTime * 2.4f);
+        _note.style.opacity = next;
+    }
+
+    /// <summary>
+    /// Сноска уже видна
+    /// </summary>
+    /// <returns>Истина, когда непрозрачность дошла до единицы</returns>
+    bool NoteFadedIn()
+    {
+        return _note.resolvedStyle.opacity >= 0.99f;
     }
 
     #endregion Private Methods
