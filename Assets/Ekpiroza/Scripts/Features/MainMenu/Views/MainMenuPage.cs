@@ -25,17 +25,10 @@ public sealed class MainMenuPage : VisualElement
         sheet.Index.Add(SheetView.FlatButton("Об авторе", () => viewModel.OpenAuthorCommand.Execute(null)));
         sheet.Index.Add(SheetView.FlatButton("Настройки", () => viewModel.OpenSettingsCommand.Execute(null)));
 
-        var copy = new Label(
-            "Диалоговая ролевая игра об одном полисе. Война приходит сама. В этих сценах можно прочитать, о чём игра, кто её собирает, и настроить экран, звук и размер текста.");
+        var copy = new Label(MainMenuCopy.Paragraph);
         copy.AddToClassList("ekpiroza-copy");
         sheet.Content.Add(copy);
-        sheet.PlayNotes(new[]
-        {
-            "Кнопка «Играть» пока только репетирует.",
-            "Настройки уже настоящие. Город ещё за дверью.",
-            "Если буквы стали крупнее, это не осада. Это ползунок.",
-            "Рамка подстраивается под окно. Город подстраивается позже."
-        });
+        sheet.PlayNotes(MainMenuCopy.Notes());
         Add(sheet);
     }
 

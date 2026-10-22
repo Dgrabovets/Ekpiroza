@@ -344,7 +344,7 @@ public partial class SettingsViewModel
     }
 
     /// <summary>
-    /// Возвращает прежний режим, если он ещё не подтверждён, и открывает меню
+    /// Возвращает прежний режим, если он ещё не подтверждён, записывает настройки и открывает меню
     /// </summary>
     [ICommand]
     void GoBack()
@@ -352,6 +352,7 @@ public partial class SettingsViewModel
         if (ConfirmVisible)
             RevertDisplay();
 
+        _settings.Persist();
         _router.Open(SceneNames.MainMenu);
     }
 

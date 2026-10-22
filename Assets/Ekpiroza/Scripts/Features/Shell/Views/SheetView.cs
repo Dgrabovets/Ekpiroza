@@ -114,7 +114,7 @@ public sealed class SheetView : VisualElement
         Actions.AddToClassList("ekpiroza-actions");
         frame.Add(Actions);
         UseTextScale(1);
-
+        Content.contentContainer.RegisterCallback<AttachToPanelEvent>(OnContentChild);
         RegisterCallback<GeometryChangedEvent>(OnGeometry);
         schedule.Execute(PullBackdrop).Every(200);
         schedule.Execute(DriftBackdrop).Every(16);
@@ -154,7 +154,7 @@ public sealed class SheetView : VisualElement
         EnableInClassList("ekpiroza-scale-medium", scale == 1);
         EnableInClassList("ekpiroza-scale-large", scale >= 2);
         _textScale = scale <= 0 ? 0.86f : scale >= 2 ? 1.18f : 1f;
-        Fit(contentRect.height);
+        Fit(layout.width, layout.height);
     }
 
     /// <summary>
@@ -211,12 +211,15 @@ public sealed class SheetView : VisualElement
     }
 
     /// <summary>
-    /// Ставит поля и размер букв от текущей ширины и заданной высоты
+    /// Подгоняет буквы, когда в текст листа добавили элемент
     /// </summary>
-    /// <param name="height">Высота листа</param>
-    void Fit(float height)
+    /// <param name="evt">Присоединение к панели</param>
+    void OnContentChild(AttachToPanelEvent evt)
     {
-        Fit(contentRect.width, height);
+        if (evt.target == Content.contentContainer)
+            return;
+
+        Fit(layout.width, layout.height);
     }
 
     /// <summary>
@@ -226,7 +229,7 @@ public sealed class SheetView : VisualElement
     /// <param name="height">Высота листа</param>
     void Fit(float width, float height)
     {
-        if (height < 64f)
+        if (float.IsNaN(width) || float.IsNaN(height) || height < 64f)
             return;
 
         var metrics = MenuLayout.Measure(width, height, _textScale);

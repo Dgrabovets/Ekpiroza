@@ -29,15 +29,16 @@ public sealed class StoryCatalogTests
     #region Public Methods
 
     /// <summary>
-    /// Ни один лист не содержит формулировок из папки гейм-дизайна
+    /// Ни один текст меню не содержит формулировок из папки гейм-дизайна
     /// </summary>
     [Test]
     public void CatalogDoesNotQuoteGameDesignAssignment()
     {
         foreach (var line in AllCopy())
         {
+            var lower = line.ToLowerInvariant();
             foreach (var phrase in Forbidden)
-                StringAssert.DoesNotContain(phrase, line);
+                StringAssert.DoesNotContain(phrase, lower);
         }
     }
 
@@ -59,10 +60,14 @@ public sealed class StoryCatalogTests
     #region Private Methods
 
     /// <summary>
-    /// Собирает все строки всех трёх листов
+    /// Собирает строки главного меню и трёх листов
     /// </summary>
     static IEnumerable<string> AllCopy()
     {
+        yield return MainMenuCopy.Paragraph;
+        foreach (var note in MainMenuCopy.Notes())
+            yield return note;
+
         foreach (var screen in new[] { MenuScreen.Play, MenuScreen.AboutGame, MenuScreen.AboutAuthor })
         {
             var page = StoryCatalog.For(screen);

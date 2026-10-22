@@ -9,6 +9,8 @@ namespace Ekpiroza
 /// </summary>
 public static class StoryCatalog
 {
+    #region Public Methods
+
     /// <summary>
     /// Возвращает заголовок, подзаголовок и блоки для экрана
     /// </summary>
@@ -73,5 +75,7 @@ public static class StoryCatalog
                 throw new ArgumentOutOfRangeException(nameof(screen));
         }
     }
+
+    #endregion Public Methods
 }
 }

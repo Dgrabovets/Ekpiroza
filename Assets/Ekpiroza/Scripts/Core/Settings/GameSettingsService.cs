@@ -51,7 +51,7 @@ public sealed class GameSettingsService : IGameSettingsService
     const string TextScaleKey = "ekpiroza.textScale";
 
     /// <summary>
-    /// Ключ признака, что настройки уже сохранялись
+    /// Ключ признака, что режим окна уже сохраняли
     /// </summary>
     const string SavedKey = "ekpiroza.settingsSaved";
 
@@ -69,7 +69,7 @@ public sealed class GameSettingsService : IGameSettingsService
     #region Constructors
 
     /// <summary>
-    /// Читает настройки и возвращает громкость. Режим окна восстанавливает один раз за запуск
+    /// Читает настройки и ставит громкость. Режим окна восстанавливает один раз, если его уже сохраняли
     /// </summary>
     public GameSettingsService()
     {
@@ -78,8 +78,11 @@ public sealed class GameSettingsService : IGameSettingsService
         if (_displayRestored)
             return;
 
-        ApplyDisplay(Current);
         _displayRestored = true;
+        if (PlayerPrefs.GetInt(SavedKey, 0) == 0)
+            return;
+
+        ApplyDisplay(Current);
     }
 
     #endregion Constructors
@@ -114,7 +117,9 @@ public sealed class GameSettingsService : IGameSettingsService
             Current.Music,
             Current.Effects,
             Current.TextScale);
+        PlayerPrefs.SetInt(SavedKey, 1);
         Write(Current);
+        Persist();
     }
 
     /// <inheritdoc cref="IGameSettingsService.ApplyAudio"/>
@@ -153,37 +158,41 @@ public sealed class GameSettingsService : IGameSettingsService
         Write(Current);
     }
 
+    /// <inheritdoc cref="IGameSettingsService.Persist"/>
+    public void Persist()
+    {
+        PlayerPrefs.Save();
+    }
+
     #endregion Public Methods
 
     #region Private Methods
 
     /// <summary>
-    /// Читает настройки или берёт значения первого запуска
+    /// Читает звук и текст всегда, а режим окна только после сохранения
     /// </summary>
     /// <returns>Сохранённые или исходные настройки</returns>
     GameSettings Load()
     {
-        if (PlayerPrefs.GetInt(SavedKey, 0) == 0)
-            return GameSettings.CreateDefault();
-
+        var defaults = GameSettings.CreateDefault();
+        var displaySaved = PlayerPrefs.GetInt(SavedKey, 0) != 0;
         return new GameSettings(
-            (DisplayModeKind)PlayerPrefs.GetInt(DisplayModeKey, (int)DisplayModeKind.Borderless),
-            PlayerPrefs.GetInt(WidthKey, 1920),
-            PlayerPrefs.GetInt(HeightKey, 1080),
-            PlayerPrefs.GetInt(VSyncKey, 1) == 1,
-            PlayerPrefs.GetFloat(MasterKey, 1f),
-            PlayerPrefs.GetFloat(MusicKey, 0.8f),
-            PlayerPrefs.GetFloat(EffectsKey, 0.8f),
-            PlayerPrefs.GetInt(TextScaleKey, 1));
+            displaySaved ? (DisplayModeKind)PlayerPrefs.GetInt(DisplayModeKey, (int)defaults.DisplayMode) : defaults.DisplayMode,
+            displaySaved ? PlayerPrefs.GetInt(WidthKey, defaults.Width) : defaults.Width,
+            displaySaved ? PlayerPrefs.GetInt(HeightKey, defaults.Height) : defaults.Height,
+            displaySaved ? PlayerPrefs.GetInt(VSyncKey, defaults.VSync ? 1 : 0) == 1 : defaults.VSync,
+            PlayerPrefs.GetFloat(MasterKey, defaults.Master),
+            PlayerPrefs.GetFloat(MusicKey, defaults.Music),
+            PlayerPrefs.GetFloat(EffectsKey, defaults.Effects),
+            PlayerPrefs.GetInt(TextScaleKey, defaults.TextScale));
     }
 
     /// <summary>
-    /// Записывает весь набор настроек
+    /// Пишет набор в память PlayerPrefs
     /// </summary>
     /// <param name="settings">Набор для записи</param>
     void Write(GameSettings settings)
     {
-        PlayerPrefs.SetInt(SavedKey, 1);
         PlayerPrefs.SetInt(DisplayModeKey, (int)settings.DisplayMode);
         PlayerPrefs.SetInt(WidthKey, settings.Width);
         PlayerPrefs.SetInt(HeightKey, settings.Height);
@@ -192,7 +201,6 @@ public sealed class GameSettingsService : IGameSettingsService
         PlayerPrefs.SetFloat(MusicKey, settings.Music);
         PlayerPrefs.SetFloat(EffectsKey, settings.Effects);
         PlayerPrefs.SetInt(TextScaleKey, settings.TextScale);
-        PlayerPrefs.Save();
     }
 
     /// <summary>

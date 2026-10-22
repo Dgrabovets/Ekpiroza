@@ -27,21 +27,6 @@ public sealed class MenuBackdrop : MonoBehaviour
     #region Fields
 
     /// <summary>
-    /// Живой фон, один на все сцены меню
-    /// </summary>
-    public static MenuBackdrop Instance { get; private set; }
-
-    /// <summary>
-    /// Кадр ролика для интерфейса
-    /// </summary>
-    public static RenderTexture Texture { get; private set; }
-
-    /// <summary>
-    /// Запасная картинка, пока ролик не дал первый кадр
-    /// </summary>
-    public static Texture2D Still { get; private set; }
-
-    /// <summary>
     /// Проигрыватель ролика
     /// </summary>
     VideoPlayer _player;
@@ -68,6 +53,35 @@ public sealed class MenuBackdrop : MonoBehaviour
 
     #endregion Fields
 
+    #region Properties
+
+    /// <summary>
+    /// Живой фон, один на все сцены меню
+    /// </summary>
+    public static MenuBackdrop Instance { get; private set; }
+
+    /// <summary>
+    /// Кадр ролика для интерфейса
+    /// </summary>
+    public static RenderTexture Texture { get; private set; }
+
+    /// <summary>
+    /// Запасная картинка, пока ролик не дал первый кадр
+    /// </summary>
+    public static Texture2D Still { get; private set; }
+
+    /// <summary>
+    /// Ролик уже крутится
+    /// </summary>
+    public bool IsPlaying => _player != null && _player.isPlaying;
+
+    /// <summary>
+    /// Текущий кадр ролика или -1
+    /// </summary>
+    public long Frame => _player == null ? -1L : _player.frame;
+
+    #endregion Properties
+
     #region Public Methods
 
     /// <summary>
@@ -81,16 +95,6 @@ public sealed class MenuBackdrop : MonoBehaviour
         var host = new GameObject("MenuBackdrop");
         host.AddComponent<MenuBackdrop>();
     }
-
-    /// <summary>
-    /// Ролик уже крутится
-    /// </summary>
-    public bool IsPlaying => _player != null && _player.isPlaying;
-
-    /// <summary>
-    /// Текущий кадр ролика или -1
-    /// </summary>
-    public long Frame => _player == null ? -1L : _player.frame;
 
     /// <summary>
     /// Ставит общую громкость, музыку и эффекты на свои источники
@@ -163,7 +167,7 @@ public sealed class MenuBackdrop : MonoBehaviour
     }
 
     /// <summary>
-    /// Запускает ролик с диска: так он играет, даже если импорт клипа ещё пустой
+    /// Готовит клип с диска, если файл на месте
     /// </summary>
     void Start()
     {
