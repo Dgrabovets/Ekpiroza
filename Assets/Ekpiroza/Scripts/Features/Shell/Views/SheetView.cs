@@ -43,6 +43,11 @@ public sealed class SheetView : VisualElement
     int _noteIndex;
 
     /// <summary>
+    /// Непрозрачность сноски, которую ведут тики
+    /// </summary>
+    float _noteOpacity = 1f;
+
+    /// <summary>
     /// Множитель букв: мелкий, обычный, крупный
     /// </summary>
     float _textScale = 1f;
@@ -296,6 +301,7 @@ public sealed class SheetView : VisualElement
 
         _noteIndex = NoteReel.Next(_noteIndex, _notes.Length);
         _note.text = _notes[_noteIndex];
+        _noteOpacity = 0f;
         _note.style.opacity = 0f;
         schedule.Execute(FadeNote).Every(16).Until(NoteFadedIn);
     }
@@ -305,8 +311,8 @@ public sealed class SheetView : VisualElement
     /// </summary>
     void FadeNote()
     {
-        var next = Mathf.MoveTowards(_note.resolvedStyle.opacity, 1f, Time.unscaledDeltaTime * 2.4f);
-        _note.style.opacity = next;
+        _noteOpacity = Mathf.MoveTowards(_noteOpacity, 1f, Time.unscaledDeltaTime * 2.4f);
+        _note.style.opacity = _noteOpacity;
     }
 
     /// <summary>
@@ -315,7 +321,7 @@ public sealed class SheetView : VisualElement
     /// <returns>Истина, когда непрозрачность дошла до единицы</returns>
     bool NoteFadedIn()
     {
-        return _note.resolvedStyle.opacity >= 0.99f;
+        return _noteOpacity >= 0.99f;
     }
 
     #endregion Private Methods

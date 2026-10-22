@@ -137,6 +137,7 @@
     color: rgb(196, 176, 146);
     margin-top: 18px;
     transition-duration: 180ms;
+    transition-property: color, translate, scale;
 }
 
 .ekpiroza-actions {
