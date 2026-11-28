@@ -1,0 +1,19 @@
+{
+  "name": "Ekpiroza.Presentation",
+  "rootNamespace": "Ekpiroza",
+  "references": [
+    "Ekpiroza.Domain",
+    "Ekpiroza.Application",
+    "Unity.AppUI",
+    "Unity.AppUI.MVVM"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,112 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:appui="Unity.AppUI.UI" editor-extension-mode="False">
+    <ui:VisualElement name="Root" class="ekpiroza-root is-hidden">
+        <ui:VisualElement name="Backdrop" class="ekpiroza-backdrop" picking-mode="Ignore" />
+        <ui:VisualElement name="Frame" class="ekpiroza-frame">
+            <ui:VisualElement class="ekpiroza-ornament" picking-mode="Ignore" />
+            <ui:Label name="Title" text="Настройки" class="ekpiroza-title" />
+            <ui:Label name="Lead" text="Экран, звук и текст" class="ekpiroza-lead" />
+            <ui:VisualElement class="ekpiroza-rule" picking-mode="Ignore" />
+            <ui:VisualElement class="ekpiroza-body">
+                <ui:VisualElement name="Index" class="ekpiroza-index">
+                    <ui:Button name="ScreenTab" text="Экран" class="ekpiroza-nav-button" />
+                    <ui:Button name="SoundTab" text="Звук" class="ekpiroza-nav-button" />
+                    <ui:Button name="TextTab" text="Текст" class="ekpiroza-nav-button" />
+                </ui:VisualElement>
+                <ui:ScrollView name="Content" class="ekpiroza-content" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement name="ScreenSection" class="ekpiroza-section">
+                        <ui:Label text="Режим" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="Modes">
+                            <appui:Radio key="windowed" label="В окне" />
+                            <appui:Radio key="borderless" label="Без рамки" />
+                            <appui:Radio key="exclusive" label="Полный экран" />
+                        </appui:RadioGroup>
+                        <ui:Label text="Разрешение" class="ekpiroza-heading" />
+                        <ui:DropdownField name="Resolutions" class="ekpiroza-dropdown" />
+                        <ui:Label text="Яркость фона" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="Brightness">
+                            <appui:Radio key="0" label="Обычная" />
+                            <appui:Radio key="1" label="Темнее" />
+                            <appui:Radio key="2" label="Очень тёмная" />
+                        </appui:RadioGroup>
+                        <ui:Label text="Анимация" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="ReduceMotion">
+                            <appui:Radio key="0" label="Обычная" />
+                            <appui:Radio key="1" label="Меньше анимации" />
+                        </appui:RadioGroup>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="SoundSection" class="ekpiroza-section">
+                        <ui:Label text="Громкость" class="ekpiroza-heading" />
+                        <ui:VisualElement class="ekpiroza-row">
+                            <ui:Label text="Общая" class="ekpiroza-row-label" />
+                            <appui:SliderFloat name="MasterSlider" low-value="0" high-value="1" value="1" class="ekpiroza-slider" />
+                            <ui:Label name="MasterPercent" class="ekpiroza-percent" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="MusicRow" class="ekpiroza-row">
+                            <ui:Label text="Музыка" class="ekpiroza-row-label" />
+                            <appui:SliderFloat name="MusicSlider" low-value="0" high-value="1" value="1" class="ekpiroza-slider" />
+                            <ui:Label name="MusicPercent" class="ekpiroza-percent" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="ekpiroza-row">
+                            <ui:Label text="Эффекты" class="ekpiroza-row-label" />
+                            <appui:SliderFloat name="EffectsSlider" low-value="0" high-value="1" value="1" class="ekpiroza-slider" />
+                            <ui:Label name="EffectsPercent" class="ekpiroza-percent" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="MusicTrackBlock" class="ekpiroza-block">
+                        <ui:Label text="Трек музыки" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="MusicTrack">
+                            <appui:Radio key="0" label="Храм" />
+                            <appui:Radio key="1" label="Ветер над стеной" />
+                            <appui:Radio key="2" label="Лира вдали" />
+                        </appui:RadioGroup>
+                        </ui:VisualElement>
+                        <ui:Label text="Звуки кнопок" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="UiSounds">
+                            <appui:Radio key="1" label="Включены" />
+                            <appui:Radio key="0" label="Выключены" />
+                        </appui:RadioGroup>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="TextSection" class="ekpiroza-section">
+                        <ui:Label text="Размер" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="TextScale">
+                            <appui:Radio key="0" label="Мелкий" />
+                            <appui:Radio key="1" label="Обычный" />
+                            <appui:Radio key="2" label="Крупный" />
+                        </appui:RadioGroup>
+                        <ui:Label text="Скорость голосов" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="VoiceSpeed">
+                            <appui:Radio key="0" label="Медленно" />
+                            <appui:Radio key="1" label="Обычно" />
+                            <appui:Radio key="2" label="Быстро" />
+                            <appui:Radio key="3" label="Сразу" />
+                        </appui:RadioGroup>
+                        <ui:Label text="Контраст" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="HighContrast">
+                            <appui:Radio key="0" label="Обычный" />
+                            <appui:Radio key="1" label="Повышенный" />
+                        </appui:RadioGroup>
+                        <ui:Label text="Шрифт заголовков" class="ekpiroza-heading" />
+                        <appui:RadioGroup name="PlainFont">
+                            <appui:Radio key="0" label="Декоративный" />
+                            <appui:Radio key="1" label="Простой" />
+                        </appui:RadioGroup>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="Confirm" class="ekpiroza-confirm is-hidden">
+                <ui:Label text="Оставить режим?" class="ekpiroza-confirm-text" />
+                <ui:Label name="ConfirmSeconds" class="ekpiroza-confirm-seconds" />
+                <ui:Label text="с" class="ekpiroza-confirm-text" />
+                <ui:VisualElement class="ekpiroza-confirm-actions">
+                    <ui:Button name="KeepButton" text="Оставить" class="ekpiroza-nav-button" />
+                    <ui:Button name="RevertButton" text="Вернуть" class="ekpiroza-nav-button" />
+                </ui:VisualElement>
+                <ui:VisualElement name="ConfirmLine" class="ekpiroza-confirm-line" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Actions" class="ekpiroza-actions">
+                <ui:Button name="ResetButton" text="По умолчанию" class="ekpiroza-nav-button" />
+                <ui:Button name="ApplyButton" text="Применить" class="ekpiroza-nav-button ekpiroza-apply" />
+                <ui:Button name="BackButton" text="Назад" class="ekpiroza-nav-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

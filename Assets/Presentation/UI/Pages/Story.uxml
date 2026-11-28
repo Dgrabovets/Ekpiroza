@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Root" class="ekpiroza-root is-hidden">
+        <ui:VisualElement name="Backdrop" class="ekpiroza-backdrop" picking-mode="Ignore" />
+        <ui:VisualElement name="Frame" class="ekpiroza-frame">
+            <ui:VisualElement class="ekpiroza-ornament" picking-mode="Ignore" />
+            <ui:Label name="Title" class="ekpiroza-title" />
+            <ui:Label name="Lead" class="ekpiroza-lead" />
+            <ui:VisualElement class="ekpiroza-rule" picking-mode="Ignore" />
+            <ui:VisualElement class="ekpiroza-body">
+                <ui:ScrollView name="Content" class="ekpiroza-content ekpiroza-story" horizontal-scroller-visibility="Hidden" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Actions" class="ekpiroza-actions">
+                <ui:Button name="BackButton" text="Назад" class="ekpiroza-nav-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

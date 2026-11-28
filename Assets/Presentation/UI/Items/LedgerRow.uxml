@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Row" class="ekpiroza-ledger-row">
+        <ui:Label name="Label" class="ekpiroza-ledger-label" />
+        <ui:Label name="Value" class="ekpiroza-ledger-value" />
+    </ui:VisualElement>
+</ui:UXML>

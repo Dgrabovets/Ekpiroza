@@ -1,0 +1,1096 @@
+/*
+ * Дизайн-система «Экпироза». Описание: docs/design-system/MASTER.md
+ * Три слоя: примитивы (--ek-p-*), смысловые (--ek-*), компонентные (--ek-c-*).
+ * В компонентах сырые цвета и размеры не пишем, только var().
+ * В USS нет hsl(), calc() и rgba(var()), поэтому у каждого цвета с прозрачностью свой примитив.
+ */
+
+.ekpiroza-root {
+    /* ---- Слой 1. Примитивы ---- */
+
+    /* Камень */
+    --ek-p-stone-950: rgba(0, 0, 0, 0);
+    --ek-p-stone-950-a95: rgba(18, 13, 10, 0.95);
+    --ek-p-stone-950-a20: rgba(18, 13, 10, 0.2);
+
+    /* Папирус */
+    --ek-p-papyrus-100: rgb(245, 232, 209);
+    --ek-p-papyrus-400: rgb(196, 176, 146);
+
+    /* Охра */
+    --ek-p-ochre-300: rgb(255, 214, 115);
+    --ek-p-ochre-500: rgb(212, 168, 92);
+    --ek-p-ochre-500-a70: rgba(212, 168, 92, 0.7);
+    --ek-p-ochre-500-a45: rgba(212, 168, 92, 0.45);
+    --ek-p-ochre-500-a35: rgba(212, 168, 92, 0.35);
+    --ek-p-ochre-500-a22: rgba(212, 168, 92, 0.22);
+
+    /* Серый тёплый (выключено) */
+    --ek-p-ash-400: rgb(146, 137, 124);
+
+    /* Оливка (готово) */
+    --ek-p-olive-400: rgb(126, 196, 122);
+
+    /* Терракота (опасность, внутренние голоса) */
+    --ek-p-terracotta-400: rgb(217, 128, 90);
+
+    /* Эгейская синь (внутренние голоса) */
+    --ek-p-aegean-400: rgb(111, 168, 196);
+
+    /* Фиалка и морская бирюза (голоса страха и тишины) */
+    --ek-p-violet-400: rgb(178, 150, 206);
+    --ek-p-teal-400: rgb(118, 192, 178);
+
+    /* Шрифты */
+    --ek-p-font-display: url("../../Art/Fonts/ComforterBrush-Regular.ttf");
+    --ek-p-font-text: url("../../Art/Fonts/Philosopher-Regular.ttf");
+    --ek-p-font-heading: url("../../Art/Fonts/Forum-Regular.ttf");
+
+    /* Картинки (рисунок и рама в папке Art) */
+    --ek-p-art-background: url("../../Art/Backgrounds/MenuBackground.jpg");
+    --ek-p-art-stone: url("../../Art/Ornaments/stone.png");
+    --ek-p-art-paper: url("../../Art/Ornaments/paper.png");
+    --ek-p-art-meander: url("../../Art/Ornaments/meander-strip.png");
+    --ek-p-art-frame: url("../../Art/Ornaments/frame-9slice.png");
+    --ek-p-art-portrait-slave: url("../../Art/Portraits/portrait-slave.png");
+    --ek-p-art-portrait-priest: url("../../Art/Portraits/portrait-priest.png");
+    --ek-p-art-portrait-soldier: url("../../Art/Portraits/portrait-soldier.png");
+
+    /* Размеры шрифта: обычный размер текста */
+    --ek-p-size-note: 22px;
+    --ek-p-size-body: 24px;
+    --ek-p-size-nav: 28px;
+    --ek-p-size-heading: 26px;
+    --ek-p-size-lead: 20px;
+    --ek-p-size-title: 54px;
+    --ek-p-height-title: 62px;
+
+    /* Отступы (шаг 2/4 px) */
+    --ek-p-space-1: 4px;
+    --ek-p-space-2: 8px;
+    --ek-p-space-3: 12px;
+    --ek-p-space-4: 16px;
+    --ek-p-space-5: 22px;
+    --ek-p-space-6: 28px;
+    --ek-p-space-8: 40px;
+    --ek-p-space-9: 48px;
+    --ek-p-space-10: 56px;
+    --ek-p-space-12: 96px;
+
+    /* ---- Слой 2. Смысловые ---- */
+
+    --ek-surface-field: var(--ek-p-stone-950-a95);
+    --ek-surface-field-soft: var(--ek-p-stone-950-a20);
+    --ek-transparent: var(--ek-p-stone-950);
+
+    --ek-text: var(--ek-p-papyrus-100);
+    --ek-text-muted: var(--ek-p-papyrus-400);
+    --ek-text-accent: var(--ek-p-ochre-500);
+    --ek-text-active: var(--ek-p-ochre-300);
+    --ek-text-disabled: var(--ek-p-ash-400);
+    --ek-text-positive: var(--ek-p-olive-400);
+    --ek-text-danger: var(--ek-p-terracotta-400);
+    --ek-text-voice: var(--ek-p-aegean-400);
+    --ek-text-fear: var(--ek-p-violet-400);
+    --ek-text-calm: var(--ek-p-teal-400);
+
+    --ek-border: var(--ek-p-ochre-500-a70);
+    --ek-border-soft: var(--ek-p-ochre-500-a45);
+    --ek-divider: var(--ek-p-ochre-500-a35);
+
+    --ek-font-display: var(--ek-p-font-display);
+    --ek-font-text: var(--ek-p-font-text);
+    --ek-font-heading: var(--ek-p-font-heading);
+
+    --ek-size-note: var(--ek-p-size-note);
+    --ek-size-body: var(--ek-p-size-body);
+    --ek-size-nav: var(--ek-p-size-nav);
+    --ek-size-heading: var(--ek-p-size-heading);
+    --ek-size-lead: var(--ek-p-size-lead);
+    --ek-size-title: var(--ek-p-size-title);
+    --ek-height-title: var(--ek-p-height-title);
+
+
+    /* ---- Слой 3. Компонентные ---- */
+
+    --ek-c-frame-border: var(--ek-border);
+    --ek-c-frame-pad-y-top: var(--ek-p-space-9);
+    --ek-c-frame-pad-y-bottom: var(--ek-p-space-10);
+    --ek-c-frame-pad-x: var(--ek-p-space-12);
+
+    --ek-c-frame-texture: var(--ek-p-art-stone);
+    --ek-c-frame-ornament: var(--ek-p-art-frame);
+    --ek-c-paper: var(--ek-p-art-paper);
+    --ek-c-rule: var(--ek-p-art-meander);
+
+    --ek-c-nav-color: var(--ek-text);
+    --ek-c-nav-color-hover: var(--ek-text-active);
+    --ek-c-nav-color-current: var(--ek-text-active);
+
+    --ek-c-card-bg: var(--ek-surface-field);
+    --ek-c-card-border: var(--ek-border-soft);
+    --ek-c-card-border-selected: var(--ek-text-active);
+    --ek-c-card-bg-selected: var(--ek-p-ochre-500-a22);
+
+    --ek-c-ember: var(--ek-p-ochre-300);
+    --ek-c-ember-alt: var(--ek-p-terracotta-400);
+
+    --ek-c-scroll-gutter: 12px;
+    --ek-c-scroll-line: var(--ek-p-ochre-500-a45);
+    --ek-c-scroll-thumb: var(--ek-p-ochre-500);
+    --ek-c-scroll-thumb-hover: var(--ek-p-ochre-300);
+    --ek-c-scroll-thumb-size: 8px;
+    --ek-c-scroll-thumb-size-hover: 12px;
+    --ek-c-scroll-thumb-min: 42px;
+
+    /* ---- Корень листа ---- */
+
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: var(--ek-transparent);
+    align-items: center;
+    justify-content: center;
+    padding-top: var(--ek-p-space-8);
+    padding-bottom: var(--ek-p-space-8);
+    padding-left: var(--ek-p-space-10);
+    padding-right: var(--ek-p-space-10);
+}
+
+/* Размер текста: меняем только переменные. Нижняя граница 20 px нужна, чтобы при окне
+   1366×768 (масштаб панели около 0,71) мелкий текст не уходил ниже 14 px.
+   Панель масштабируется от 1920×1080 с режимом Expand, поэтому логическая ширина
+   не бывает меньше 1920 и раскладка не перестраивается по размеру окна. */
+.ekpiroza-scale-small {
+    --ek-size-note: 20px;
+    --ek-size-body: 20px;
+    --ek-size-lead: 20px;
+    --ek-size-nav: 22px;
+    --ek-size-heading: 22px;
+    --ek-size-title: 46px;
+    --ek-height-title: 54px;
+}
+
+.ekpiroza-scale-large {
+    --ek-size-body: 28px;
+    --ek-size-lead: 28px;
+    --ek-size-nav: 34px;
+    --ek-size-heading: 34px;
+    --ek-size-title: 64px;
+    --ek-height-title: 74px;
+}
+
+/* Картинка за листом одна на все сцены, поэтому при переходе она не мигает */
+.ekpiroza-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: var(--ek-p-art-background);
+    background-size: cover;
+    background-position-x: center;
+    background-position-y: center;
+}
+
+.ekpiroza-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--ek-transparent);
+}
+
+.ekpiroza-page {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.ekpiroza-frame {
+    width: 78%;
+    height: 86%;
+    flex-direction: column;
+    background-color: var(--ek-transparent);
+    background-image: var(--ek-c-frame-texture);
+    background-repeat: repeat repeat;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.86);
+    border-width: 1px;
+    border-color: var(--ek-c-frame-border);
+    padding-top: var(--ek-c-frame-pad-y-top);
+    padding-bottom: var(--ek-c-frame-pad-y-bottom);
+    padding-left: var(--ek-c-frame-pad-x);
+    padding-right: var(--ek-c-frame-pad-x);
+    overflow: hidden;
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+}
+
+/* Лист проявляется при открытии сцены и гаснет при переходе */
+.ekpiroza-root.is-hidden .ekpiroza-frame {
+    opacity: 0;
+    translate: 0 18px;
+}
+
+.ekpiroza-root.is-leaving .ekpiroza-frame {
+    opacity: 0;
+    translate: 0 -12px;
+}
+
+/* Содержимое листа въезжает вслед за рамой: указатель слева, текст справа, кнопки снизу */
+.ekpiroza-index,
+.ekpiroza-content,
+.ekpiroza-actions {
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+}
+
+.ekpiroza-content,
+.ekpiroza-actions {
+    transition-delay: 80ms;
+}
+
+.ekpiroza-root.is-hidden .ekpiroza-index {
+    opacity: 0;
+    translate: -28px 0;
+}
+
+.ekpiroza-root.is-hidden .ekpiroza-content {
+    opacity: 0;
+    translate: 28px 0;
+}
+
+.ekpiroza-root.is-hidden .ekpiroza-actions {
+    opacity: 0;
+    translate: 0 14px;
+}
+
+/* При уходе всё гаснет сразу, без задержки */
+.ekpiroza-root.is-leaving .ekpiroza-index,
+.ekpiroza-root.is-leaving .ekpiroza-content,
+.ekpiroza-root.is-leaving .ekpiroza-actions {
+    opacity: 0;
+    transition-delay: 0ms;
+}
+
+/* Заголовок, меандр, подпись и кнопки держат свой размер: сжимается только середина листа */
+.ekpiroza-title,
+.ekpiroza-rule,
+.ekpiroza-lead,
+.ekpiroza-actions {
+    flex-shrink: 0;
+}
+
+.ekpiroza-title {
+    -unity-font-definition: var(--ek-font-display);
+    font-size: var(--ek-size-title);
+    height: var(--ek-height-title);
+    overflow: hidden;
+    color: var(--ek-text);
+    -unity-text-align: middle-center;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* Рама поверх текстуры: углы с меандром не растягиваются, края тянутся */
+.ekpiroza-ornament {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: var(--ek-c-frame-ornament);
+    -unity-slice-left: 40;
+    -unity-slice-top: 40;
+    -unity-slice-right: 40;
+    -unity-slice-bottom: 40;
+}
+
+/* Полоса меандра под названием: рисунок повторяется по горизонтали */
+.ekpiroza-rule {
+    height: 24px;
+    margin-top: var(--ek-p-space-2);
+    background-image: var(--ek-c-rule);
+    background-repeat: repeat no-repeat;
+    background-size: auto 100%;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.85);
+}
+
+.ekpiroza-lead {
+    -unity-font-definition: var(--ek-font-heading);
+    font-size: var(--ek-size-lead);
+    color: var(--ek-text-accent);
+    -unity-text-align: middle-center;
+    margin-top: var(--ek-p-space-1);
+    margin-bottom: var(--ek-p-space-6);
+    white-space: normal;
+}
+
+.ekpiroza-body {
+    flex-grow: 1;
+    margin-top: var(--ek-p-space-4);
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: 0;
+}
+
+.ekpiroza-index {
+    transition-delay: 40ms;
+    width: 220px;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 2px;
+    padding-right: var(--ek-p-space-8);
+}
+
+.ekpiroza-content {
+    flex-grow: 1;
+    min-height: 0;
+    padding-left: var(--ek-p-space-9);
+    padding-right: var(--ek-p-space-4);
+    border-left-width: 1px;
+    border-left-color: var(--ek-divider);
+}
+
+/* Скроллер «нить и бусина»: тонкая линия охры и узкий бегунок, при наведении бегунок растёт.
+   Селекторы с .ekpiroza-root сильнее правил темы App UI. */
+.ekpiroza-root .unity-scroller--vertical,
+.ekpiroza-root .unity-scroller--vertical > .unity-scroller__slider {
+    width: var(--ek-c-scroll-gutter);
+    min-width: var(--ek-c-scroll-gutter);
+}
+
+.ekpiroza-root .unity-scroller--horizontal,
+.ekpiroza-root .unity-scroller--horizontal > .unity-scroller__slider {
+    height: var(--ek-c-scroll-gutter);
+    min-height: var(--ek-c-scroll-gutter);
+}
+
+.ekpiroza-root .unity-scroller .unity-base-slider__tracker,
+.ekpiroza-root .unity-scroller .unity-base-slider__tracker:hover,
+.ekpiroza-root .unity-scroller .unity-base-slider__tracker:hover:enabled {
+    position: absolute;
+    background-color: var(--ek-c-scroll-line);
+    border-width: 0;
+    border-radius: 0;
+}
+
+.ekpiroza-root .unity-scroller--vertical .unity-base-slider__tracker {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+}
+
+.ekpiroza-root .unity-scroller--horizontal .unity-base-slider__tracker {
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 2px;
+}
+
+.ekpiroza-root .unity-scroller .unity-base-slider__dragger {
+    background-color: var(--ek-c-scroll-thumb);
+    border-width: 0;
+    border-radius: 6px;
+    transition-property: background-color, width, height, left, top;
+    transition-duration: 180ms;
+}
+
+.ekpiroza-root .unity-scroller--vertical .unity-base-slider__dragger {
+    width: var(--ek-c-scroll-thumb-size);
+    min-height: var(--ek-c-scroll-thumb-min);
+    left: 2px;
+}
+
+.ekpiroza-root .unity-scroller--horizontal .unity-base-slider__dragger {
+    height: var(--ek-c-scroll-thumb-size);
+    min-width: var(--ek-c-scroll-thumb-min);
+    top: 2px;
+}
+
+.ekpiroza-root .unity-scroller .unity-base-slider__dragger:hover,
+.ekpiroza-root .unity-scroller .unity-base-slider__dragger:hover:enabled,
+.ekpiroza-root .unity-scroller .unity-base-slider__input:focus:enabled .unity-base-slider__dragger,
+.ekpiroza-root .unity-scroller .unity-base-slider__input:focus:enabled .unity-base-slider__dragger:hover:enabled {
+    background-color: var(--ek-c-scroll-thumb-hover);
+}
+
+.ekpiroza-root .unity-scroller--vertical .unity-base-slider__dragger:hover,
+.ekpiroza-root .unity-scroller--vertical .unity-base-slider__dragger:hover:enabled {
+    width: var(--ek-c-scroll-thumb-size-hover);
+    left: 0;
+}
+
+.ekpiroza-root .unity-scroller--horizontal .unity-base-slider__dragger:hover,
+.ekpiroza-root .unity-scroller--horizontal .unity-base-slider__dragger:hover:enabled {
+    height: var(--ek-c-scroll-thumb-size-hover);
+    top: 0;
+}
+
+/* Лист «Об игре» и «Об авторе»: одна колонка по центру без левого указателя */
+.ekpiroza-story {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    border-left-width: 0;
+}
+
+.ekpiroza-copy,
+.ekpiroza-note,
+.ekpiroza-heading,
+.ekpiroza-row-label,
+.ekpiroza-percent,
+.ekpiroza-dropdown {
+    -unity-font-definition: var(--ek-font-text);
+    white-space: normal;
+}
+
+.ekpiroza-copy {
+    font-size: var(--ek-size-body);
+    color: var(--ek-text);
+    margin-bottom: var(--ek-p-space-5);
+}
+
+.ekpiroza-heading {
+    -unity-font-definition: var(--ek-font-heading);
+    font-size: var(--ek-size-heading);
+    color: var(--ek-text-active);
+    margin-top: var(--ek-p-space-2);
+    margin-bottom: 10px;
+}
+
+.ekpiroza-note {
+    font-size: var(--ek-size-note);
+    color: var(--ek-text-muted);
+    margin-top: 18px;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 180ms;
+}
+
+.ekpiroza-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 18px;
+}
+
+/* Кнопка без плашки в цвете листа: пункт меню, «Назад», «Применить» */
+.ekpiroza-nav-button {
+    -unity-font-definition: var(--ek-font-heading);
+    font-size: var(--ek-size-nav);
+    color: var(--ek-c-nav-color);
+    -unity-text-align: middle-left;
+    background-color: var(--ek-transparent);
+    border-width: 0;
+    border-radius: 0;
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: var(--ek-p-space-4);
+    margin-bottom: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    min-height: 44px;
+    scale: 1 1;
+    translate: 0 0;
+    transition-property: color, scale, translate;
+    transition-duration: 180ms;
+}
+
+.ekpiroza-nav-button:hover,
+.ekpiroza-nav-button:focus {
+    color: var(--ek-c-nav-color-hover);
+    scale: 1.05 1.05;
+    translate: 12px 0;
+}
+
+.ekpiroza-nav-button:active {
+    scale: 0.97 0.97;
+    translate: 4px 0;
+}
+
+.ekpiroza-nav-button.is-current {
+    color: var(--ek-c-nav-color-current);
+}
+
+/* Выключенная кнопка («Далее»): видна, не отвечает на нажатия, не заменяется прозрачностью */
+.ekpiroza-nav-button:disabled {
+    color: var(--ek-text-disabled);
+    scale: 1 1;
+    translate: 0 0;
+}
+
+.ekpiroza-apply.is-ready {
+    color: var(--ek-text-positive);
+}
+
+.ekpiroza-apply.is-ready:hover {
+    color: var(--ek-text-positive);
+}
+
+/* Карточка выбора героя: портрет слева, имя и подпись справа */
+.ekpiroza-card {
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: var(--ek-p-space-4);
+    border-radius: 0;
+    flex-direction: row;
+    align-items: center;
+    -unity-text-align: middle-left;
+    background-color: var(--ek-c-card-bg);
+    border-width: 1px;
+    border-color: var(--ek-c-card-border);
+    padding-top: var(--ek-p-space-3);
+    padding-bottom: var(--ek-p-space-3);
+    padding-left: var(--ek-p-space-3);
+    padding-right: var(--ek-p-space-3);
+    transition-property: border-color, background-color;
+    transition-duration: 180ms;
+}
+
+.ekpiroza-card:hover,
+.ekpiroza-card:focus {
+    border-color: var(--ek-c-nav-color-hover);
+}
+
+.ekpiroza-card.is-selected,
+.ekpiroza-card.is-selected:disabled {
+    background-color: var(--ek-c-card-bg-selected);
+    border-color: var(--ek-c-card-border-selected);
+    border-width: 2px;
+    opacity: 1;
+}
+
+.ekpiroza-card-portrait {
+    width: 84px;
+    height: 105px;
+    flex-shrink: 0;
+    margin-right: var(--ek-p-space-3);
+    background-size: contain;
+    background-repeat: no-repeat no-repeat;
+    background-position-x: center;
+    background-position-y: center;
+}
+
+.ekpiroza-card-portrait.is-slave { background-image: var(--ek-p-art-portrait-slave); }
+.ekpiroza-card-portrait.is-priest { background-image: var(--ek-p-art-portrait-priest); }
+.ekpiroza-card-portrait.is-soldier { background-image: var(--ek-p-art-portrait-soldier); }
+
+.ekpiroza-card-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.ekpiroza-card-name {
+    -unity-font-definition: var(--ek-font-heading);
+    font-size: var(--ek-size-heading);
+    color: var(--ek-text);
+    white-space: normal;
+}
+
+.ekpiroza-card.is-selected .ekpiroza-card-name {
+    color: var(--ek-text-active);
+}
+
+.ekpiroza-card-note {
+    -unity-font-definition: var(--ek-font-text);
+    font-size: var(--ek-size-note);
+    color: var(--ek-text-muted);
+    white-space: normal;
+}
+
+/* Выбор героя в две колонки: слева карточки, справа описание */
+.ekpiroza-choice {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.ekpiroza-choice-list {
+    width: 38%;
+    flex-shrink: 0;
+    flex-direction: column;
+    padding-right: var(--ek-p-space-6);
+}
+
+.ekpiroza-choice-detail {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: column;
+}
+
+.ekpiroza-choice-detail.is-empty {
+    display: none;
+}
+
+.ekpiroza-card-detail {
+    -unity-font-definition: var(--ek-font-text);
+    font-size: var(--ek-size-body);
+    color: var(--ek-text);
+    white-space: normal;
+    margin-bottom: var(--ek-p-space-4);
+}
+
+/* Разделы настроек: виден только текущий */
+.ekpiroza-section {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.ekpiroza-section.is-current {
+    display: flex;
+}
+
+.ekpiroza-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.ekpiroza-row-label {
+    width: 140px;
+    font-size: var(--ek-size-body);
+    color: var(--ek-text);
+}
+
+.ekpiroza-slider {
+    flex-grow: 1;
+    margin-left: var(--ek-p-space-3);
+    margin-right: var(--ek-p-space-3);
+}
+
+.ekpiroza-percent {
+    width: 64px;
+    font-size: var(--ek-size-body);
+    color: var(--ek-text-accent);
+    -unity-text-align: middle-right;
+}
+
+.ekpiroza-confirm {
+    flex-direction: row;
+    align-items: center;
+    align-self: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--ek-p-space-3);
+    padding-top: var(--ek-p-space-2);
+    padding-bottom: var(--ek-p-space-3);
+    padding-left: var(--ek-p-space-4);
+    padding-right: var(--ek-p-space-2);
+    border-width: 1px;
+    border-color: var(--ek-text-active);
+    background-color: var(--ek-surface-field);
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 280ms;
+    transition-timing-function: ease-out;
+}
+
+.ekpiroza-confirm.is-entering {
+    opacity: 0;
+    translate: 0 14px;
+}
+
+.ekpiroza-confirm-text,
+.ekpiroza-confirm-seconds {
+    -unity-font-definition: var(--ek-font-text);
+    font-size: var(--ek-size-note);
+    height: 36px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    color: var(--ek-text);
+    -unity-text-align: middle-center;
+}
+
+.ekpiroza-confirm-seconds {
+    min-width: 34px;
+    margin-left: var(--ek-p-space-1);
+    color: var(--ek-text-active);
+}
+
+.ekpiroza-confirm-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-left: var(--ek-p-space-4);
+}
+
+.ekpiroza-confirm .ekpiroza-nav-button {
+    font-size: var(--ek-size-note);
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: var(--ek-p-space-2);
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+/* Линия сжимается ровно за время вопроса: 15 секунд, как SettingsViewModel.CONFIRM_DURATION */
+.ekpiroza-confirm-line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--ek-text-accent);
+    transform-origin: left center;
+    scale: 1 1;
+    transition-property: scale;
+    transition-duration: 15000ms;
+    transition-timing-function: linear;
+}
+
+.ekpiroza-confirm-line.is-running {
+    scale: 0 1;
+}
+
+.ekpiroza-confirm-line.is-reset {
+    transition-duration: 0ms;
+}
+
+.ekpiroza-row.is-hidden,
+.ekpiroza-block.is-hidden,
+.ekpiroza-confirm.is-hidden {
+    display: none;
+}
+
+.ekpiroza-content .appui-radiogroup {
+    flex-direction: column;
+}
+
+.ekpiroza-content .appui-radio {
+    margin-bottom: var(--ek-p-space-2);
+}
+
+.ekpiroza-content .appui-radio__label {
+    -unity-font-definition: var(--ek-font-text);
+    font-size: var(--ek-size-body);
+    color: var(--ek-text);
+}
+
+.ekpiroza-dropdown {
+    font-size: var(--ek-size-body);
+    color: var(--ek-text);
+    background-color: var(--ek-transparent);
+    border-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: var(--ek-p-space-3);
+}
+
+/* Рамка у списка одна, на самом поле: внутренняя обводка темы убрана, поле занимает всё место */
+.ekpiroza-root .ekpiroza-dropdown .unity-base-field__input {
+    flex-grow: 1;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: var(--ek-p-space-4);
+    padding-right: var(--ek-p-space-4);
+    border-width: 1px;
+    border-radius: 0;
+    border-color: var(--ek-border-soft);
+    background-color: var(--ek-surface-field);
+    transition-property: border-color;
+    transition-duration: 180ms;
+}
+
+.ekpiroza-root .ekpiroza-dropdown .unity-base-field__input:hover,
+.ekpiroza-root .ekpiroza-dropdown .unity-base-field__input:focus {
+    border-color: var(--ek-text-active);
+    background-color: var(--ek-surface-field);
+}
+
+.ekpiroza-root .ekpiroza-dropdown .unity-text-element {
+    background-color: var(--ek-transparent);
+}
+
+.ekpiroza-dropdown .unity-base-field__input,
+.ekpiroza-dropdown .unity-text-element {
+    -unity-font-definition: var(--ek-font-text);
+    color: var(--ek-text);
+    background-color: var(--ek-surface-field-soft);
+}
+
+/* ---- Реплика внутреннего голоса ---- */
+
+.ekpiroza-voice {
+    flex-direction: column;
+    padding-left: var(--ek-p-space-4);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    margin-bottom: var(--ek-p-space-4);
+}
+
+.ekpiroza-voice-bar {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    background-color: var(--ek-text-voice);
+    transform-origin: center top;
+}
+
+.ekpiroza-voice-name {
+    -unity-font-definition: var(--ek-font-heading);
+    font-size: var(--ek-size-note);
+    letter-spacing: 2px;
+    color: var(--ek-text-voice);
+}
+
+.ekpiroza-voice-text {
+    -unity-font-definition: var(--ek-font-text);
+    font-size: var(--ek-size-body);
+    color: var(--ek-text);
+    white-space: normal;
+}
+
+.ekpiroza-voice.is-danger .ekpiroza-voice-bar,
+.ekpiroza-voice.is-tone-1 .ekpiroza-voice-bar {
+    background-color: var(--ek-text-danger);
+}
+
+.ekpiroza-voice.is-danger .ekpiroza-voice-name,
+.ekpiroza-voice.is-tone-1 .ekpiroza-voice-name {
+    color: var(--ek-text-danger);
+}
+
+.ekpiroza-voice.is-tone-2 .ekpiroza-voice-bar {
+    background-color: var(--ek-text-accent);
+}
+
+.ekpiroza-voice.is-tone-2 .ekpiroza-voice-name {
+    color: var(--ek-text-accent);
+}
+
+.ekpiroza-voice.is-tone-3 .ekpiroza-voice-bar {
+    background-color: var(--ek-text-positive);
+}
+
+.ekpiroza-voice.is-tone-3 .ekpiroza-voice-name {
+    color: var(--ek-text-positive);
+}
+
+.ekpiroza-voice.is-tone-4 .ekpiroza-voice-bar {
+    background-color: var(--ek-text-fear);
+}
+
+.ekpiroza-voice.is-tone-4 .ekpiroza-voice-name {
+    color: var(--ek-text-fear);
+}
+
+.ekpiroza-voice.is-tone-5 .ekpiroza-voice-bar {
+    background-color: var(--ek-text-calm);
+}
+
+.ekpiroza-voice.is-tone-5 .ekpiroza-voice-name {
+    color: var(--ek-text-calm);
+}
+
+/* Голоса главного меню: черта растёт, имя проявляется и медленно дышит, потом выходит текст */
+.ekpiroza-voices .ekpiroza-voice-bar {
+    scale: 1 1;
+    transition-property: scale;
+    transition-duration: 900ms;
+    transition-timing-function: ease-out;
+}
+
+.ekpiroza-voices .ekpiroza-voice.is-quiet .ekpiroza-voice-bar {
+    scale: 1 0;
+}
+
+.ekpiroza-voices .ekpiroza-voice-name {
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 2600ms;
+    transition-timing-function: ease-in-out;
+}
+
+.ekpiroza-voices .ekpiroza-voice.is-quiet .ekpiroza-voice-name,
+.ekpiroza-voices .ekpiroza-voice-name.is-dim {
+    opacity: 0.55;
+}
+
+.ekpiroza-voices .ekpiroza-voice.is-quiet .ekpiroza-voice-name {
+    opacity: 0;
+}
+
+.ekpiroza-voices .ekpiroza-voice-text {
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 1100ms;
+    transition-delay: 450ms;
+    transition-timing-function: ease-out;
+}
+
+.ekpiroza-voices .ekpiroza-voice.is-quiet .ekpiroza-voice-text {
+    opacity: 0;
+    translate: 0 6px;
+    transition-delay: 0ms;
+}
+
+.ekpiroza-voices .ekpiroza-voice {
+    max-width: 82%;
+}
+
+.ekpiroza-voices .ekpiroza-voice.is-right {
+    align-self: flex-end;
+    padding-left: 0;
+    padding-right: var(--ek-p-space-4);
+}
+
+.ekpiroza-voice.is-right .ekpiroza-voice-bar {
+    left: auto;
+    right: 0;
+}
+
+.ekpiroza-voice.is-right .ekpiroza-voice-name,
+.ekpiroza-voice.is-right .ekpiroza-voice-text {
+    -unity-text-align: upper-right;
+}
+
+/* Угли за текстом главного меню: поднимаются и гаснут по очереди */
+.ekpiroza-embers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.ekpiroza-ember {
+    position: absolute;
+    border-radius: 3px;
+    background-color: var(--ek-c-ember);
+    opacity: 0;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 3200ms;
+    transition-timing-function: ease-out;
+}
+
+.ekpiroza-ember.is-alt {
+    background-color: var(--ek-c-ember-alt);
+}
+
+.ekpiroza-ember.is-lit {
+    opacity: 0.85;
+    translate: 0 -110px;
+}
+
+.ekpiroza-ember.is-gone {
+    opacity: 0;
+    translate: 0 -230px;
+}
+
+.ekpiroza-ember.is-reset {
+    transition-duration: 0ms;
+}
+
+/* ---- Запись на листе ---- */
+
+.ekpiroza-ledger {
+    flex-direction: column;
+    background-image: var(--ek-c-paper);
+    background-repeat: repeat repeat;
+    border-width: 1px;
+    border-color: var(--ek-border-soft);
+    margin-bottom: var(--ek-p-space-4);
+}
+
+.ekpiroza-ledger-row {
+    flex-direction: row;
+    align-items: flex-start;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 14px;
+    padding-right: 14px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--ek-divider);
+}
+
+.ekpiroza-ledger-row.is-last {
+    border-bottom-width: 0;
+}
+
+.ekpiroza-ledger-label {
+    -unity-font-definition: var(--ek-font-heading);
+    font-size: var(--ek-size-body);
+    color: var(--ek-text-accent);
+    width: 170px;
+    flex-shrink: 0;
+    white-space: normal;
+}
+
+.ekpiroza-ledger-value {
+    -unity-font-definition: var(--ek-font-text);
+    font-size: var(--ek-size-body);
+    color: var(--ek-text);
+    flex-grow: 1;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.ekpiroza-ledger-row.is-changed .ekpiroza-ledger-value {
+    color: var(--ek-text-active);
+}
+
+/* ---- Настройки вида: правила в конце файла, чтобы перебить остальные ---- */
+
+.ekpiroza-dim-1 .ekpiroza-backdrop {
+    -unity-background-image-tint-color: rgb(195, 195, 195);
+}
+
+.ekpiroza-dim-2 .ekpiroza-backdrop {
+    -unity-background-image-tint-color: rgb(135, 135, 135);
+}
+
+.ekpiroza-root.ekpiroza-contrast-high {
+    --ek-text-muted: var(--ek-p-papyrus-100);
+    --ek-text-disabled: rgb(196, 186, 172);
+    --ek-border: var(--ek-p-ochre-300);
+    --ek-border-soft: var(--ek-p-ochre-500);
+}
+
+.ekpiroza-root.ekpiroza-font-plain {
+    --ek-font-display: var(--ek-p-font-text);
+    --ek-font-heading: var(--ek-p-font-text);
+}
+
+.ekpiroza-root.ekpiroza-reduced-motion * {
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+}
+
+.ekpiroza-root.ekpiroza-reduced-motion .ekpiroza-embers {
+    display: none;
+}
+
+/* Линия времени нужна как указатель, поэтому анимацию не отключаем */
+.ekpiroza-root .ekpiroza-confirm-line {
+    transition-duration: 15000ms;
+}
+
+.ekpiroza-root .ekpiroza-confirm-line.is-reset {
+    transition-duration: 0ms;
+}

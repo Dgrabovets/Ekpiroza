@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 136c5ce458f6d484f85559f02885588d, type: 3}
+  m_Name: UiTemplates
+  m_EditorClassIdentifier: Ekpiroza.Presentation::Ekpiroza.UiTemplatesAsset
+  _mainMenu: {fileID: 9197481963319205126, guid: a57ce27774c3f4542b42f46c229a5a64, type: 3}
+  _story: {fileID: 9197481963319205126, guid: 5d6f9e12c364a78498f4113ee3e079ae, type: 3}
+  _settings: {fileID: 9197481963319205126, guid: ca1c7129fd3483446a2c691c0c9f41ad, type: 3}
+  _characterSelect: {fileID: 9197481963319205126, guid: c5665cdf31c37544c8c92e3f37701ec7, type: 3}
+  _characterCard: {fileID: 9197481963319205126, guid: 349b902192bf48f47a5af4e847f6e06f, type: 3}
+  _voice: {fileID: 9197481963319205126, guid: 51eb61205006ed24baa25b6ac8dc84b9, type: 3}
+  _ledgerRow: {fileID: 9197481963319205126, guid: 48b852c504efd314ba9b3144c1a175dd, type: 3}
+  _storyBlock: {fileID: 9197481963319205126, guid: 0e3565b592aced54980bfb16a4191b30, type: 3}

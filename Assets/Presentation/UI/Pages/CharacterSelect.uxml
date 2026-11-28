@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Root" class="ekpiroza-root is-hidden">
+        <ui:VisualElement name="Backdrop" class="ekpiroza-backdrop" picking-mode="Ignore" />
+        <ui:VisualElement name="Frame" class="ekpiroza-frame">
+            <ui:VisualElement class="ekpiroza-ornament" picking-mode="Ignore" />
+            <ui:Label name="Title" text="Выбор героя" class="ekpiroza-title" />
+            <ui:Label name="Lead" text="Кто встретит осаду" class="ekpiroza-lead" />
+            <ui:VisualElement class="ekpiroza-rule" picking-mode="Ignore" />
+            <ui:VisualElement class="ekpiroza-body">
+                <ui:VisualElement name="Index" class="ekpiroza-index">
+                    <ui:Label name="Hint" text="Выберите, за кого встречать осаду. «Далее» станет доступна позже." class="ekpiroza-note" />
+                </ui:VisualElement>
+                <ui:ScrollView name="Content" class="ekpiroza-content" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement class="ekpiroza-choice">
+                        <ui:VisualElement name="CardList" class="ekpiroza-choice-list" />
+                        <ui:VisualElement name="Detail" class="ekpiroza-choice-detail is-empty">
+                            <ui:Label name="DetailName" class="ekpiroza-heading" />
+                            <ui:Label name="DetailText" class="ekpiroza-card-detail" />
+                            <ui:VisualElement name="Voices" />
+                            <ui:VisualElement name="Ledger" class="ekpiroza-ledger" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="Actions" class="ekpiroza-actions">
+                <ui:Button name="MenuButton" text="В меню" class="ekpiroza-nav-button" />
+                <ui:Button name="NextButton" text="Далее" class="ekpiroza-nav-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

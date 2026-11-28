@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93d8d9365d040294d96449665b1f2973, type: 3}
+  m_Name: UiSounds
+  m_EditorClassIdentifier: Ekpiroza.Presentation::Ekpiroza.UiSoundsAsset
+  _hover: {fileID: 8300000, guid: 065721691163dd745a4448ea893483b1, type: 3}
+  _click: {fileID: 8300000, guid: 28f8f64c56e5efe448d31d93751dd99d, type: 3}
+  _back: {fileID: 8300000, guid: 9454fe4204ff3784eba82426f34202e1, type: 3}
+  _select: {fileID: 8300000, guid: ec956d13d27bdf24d9f67204401381c1, type: 3}
+  _confirm: {fileID: 8300000, guid: c384510a78f3e7e4c93fb8a0b6fb783c, type: 3}
+  _tracks:
+  - {fileID: 8300000, guid: 70fc63fa23ddfa944b25aea153c32cb5, type: 3}
+  - {fileID: 8300000, guid: c2aa7bfc8790e8749bea7e17528b51c4, type: 3}
+  - {fileID: 8300000, guid: 50749466581414742a6d2a7ad739470e, type: 3}
