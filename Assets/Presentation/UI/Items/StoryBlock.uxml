@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Block">
+        <ui:Label name="Heading" class="ekpiroza-heading" />
+        <ui:Label name="Body" class="ekpiroza-copy" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Voice" class="ekpiroza-voice">
+        <ui:VisualElement name="Bar" class="ekpiroza-voice-bar" picking-mode="Ignore" />
+        <ui:Label name="Speaker" class="ekpiroza-voice-name" />
+        <ui:Label name="Text" class="ekpiroza-voice-text" />
+    </ui:VisualElement>
+</ui:UXML>

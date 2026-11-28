@@ -1,0 +1,23 @@
+{
+  "name": "Ekpiroza.EditModeTests",
+  "rootNamespace": "Ekpiroza",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Ekpiroza.Domain",
+    "Ekpiroza.Application",
+    "Ekpiroza.Presentation",
+    "Unity.AppUI.MVVM"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Ekpiroza.Editor",
+  "rootNamespace": "Ekpiroza",
+  "references": [
+    "Ekpiroza.Domain",
+    "Ekpiroza.Application",
+    "Ekpiroza.Presentation",
+    "Unity.AppUI",
+    "Unity.AppUI.MVVM",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

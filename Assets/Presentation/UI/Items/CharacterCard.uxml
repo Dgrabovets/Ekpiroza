@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Button name="Card" class="ekpiroza-card">
+        <ui:VisualElement name="Portrait" class="ekpiroza-card-portrait" picking-mode="Ignore" />
+        <ui:VisualElement class="ekpiroza-card-text" picking-mode="Ignore">
+            <ui:Label name="Name" class="ekpiroza-card-name" picking-mode="Ignore" />
+            <ui:Label name="Note" class="ekpiroza-card-note" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:Button>
+</ui:UXML>
